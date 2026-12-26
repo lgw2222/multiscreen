@@ -16,7 +16,7 @@ using System.Windows.Forms;
 
 [assembly: System.Reflection.AssemblyTitle("MultiScreen")]
 [assembly: System.Reflection.AssemblyProduct("MultiScreen")]
-[assembly: System.Reflection.AssemblyVersion("3.0.0.0")]
+[assembly: System.Reflection.AssemblyVersion("4.0.1.0")]
 
 static class Native
 {
@@ -785,7 +785,7 @@ static class Remote
 // ---------- Auto-update from GitHub (lgw2222/multiscreen) ----------
 static class Updater
 {
-    public const string Version = "4.0.0";
+    public const string Version = "4.0.1";
     const string Base = "https://raw.githubusercontent.com/lgw2222/multiscreen/main/";
     public static string Status = "";
     static int busy;
@@ -1409,7 +1409,9 @@ class MainForm : Form
         if (Program.StartHidden) { Opacity = 0; ShowInTaskbar = false; Load += (s, e) => BeginInvoke(new Action(() => { Hide(); Opacity = 1; ShowInTaskbar = true; })); }
 
         int W = 880, pad = 24;
-        Controls.Add(new Label { Text = "MultiScreen", Font = new Font("Segoe UI Semibold", 22f), AutoSize = true, Location = new Point(pad - 2, 14) });
+        var titleLbl = new Label { Text = "MultiScreen", Font = new Font("Segoe UI Semibold", 22f), AutoSize = true, Location = new Point(pad - 2, 14) };
+        Controls.Add(titleLbl);
+        Controls.Add(new Label { Text = "v" + Updater.Version, Font = new Font("Segoe UI Semibold", 10f), ForeColor = Ui.Accent, AutoSize = true, Location = new Point(titleLbl.Right + 4, 30) });
 
         fsBox = new CheckBox { Text = "Fullscreen", Checked = Settings.FullScreen, AutoSize = true, Location = new Point(W - 130, 28), ForeColor = Ui.Dim };
         fsBox.CheckedChanged += (s, e) => { Settings.FullScreen = fsBox.Checked; Settings.Save(); };
@@ -1513,7 +1515,7 @@ class MainForm : Form
         RefreshPlan();
 
         // ---- tray icon so audio switching + hotkeys keep working when the window is closed ----
-        tray = new NotifyIcon { Icon = Icon, Text = "MultiScreen", Visible = true };
+        tray = new NotifyIcon { Icon = Icon, Text = "MultiScreen v" + Updater.Version, Visible = true };
         var menu = new ContextMenu();
         menu.MenuItems.Add("Open MultiScreen", (s, e) => ShowPanel());
         menu.MenuItems.Add("Phone remote…", (s, e) => OpenRemotePairing());
